@@ -1,0 +1,20 @@
+# v1.0.0 gibi bir etiket gönderilince Windows için EXE derler ve Releases bölümünde yayınlar
+name: EXE yayınla
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  derle:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install PySide6==6.11.1 pyinstaller==6.21.0
+      - run: pyinstaller --onefile --windowed --name DijitalKutuphane --icon faruk.ico --add-data "*.ui;." --add-data "faruk.ico;." main.py
+      - run: gh release create "${{ github.ref_name }}" dist/DijitalKutuphane.exe --title "Dijital Kütüphane ${{ github.ref_name }}" --notes "Windows için. Dosyayı bir klasöre koyup aç, kurulum gerekmez. Uygulama imzalı olmadığı için Windows ilk açılışta uyarı gösterebilir."
+        env:
+          GH_TOKEN: ${{ github.token }}
