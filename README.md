@@ -2,11 +2,13 @@
 
 Kitaplarını kaydettiğin ve ne kadarını okuduğunu takip ettiğin masaüstü uygulaması. Python, PySide6 ve SQLite ile yazıldı.
 
+[![Windows için indir](docs/indir.svg)](https://github.com/farukksimsek/dijital-kutuphane/releases/latest/download/DijitalKutuphane.exe)
+
 ![Açılış ekranı](docs/acilis.png)
 
-## İndir
+## Nasıl açılır
 
-**[Windows için indir](https://github.com/farukksimsek/dijital-kutuphane/releases/latest)**: `DijitalKutuphane.exe` dosyasını bir klasöre koy ve aç. Kurulum gerekmez. Kitapların aynı klasördeki `kutuphane.db` dosyasında durur.
+İndirdiğin `DijitalKutuphane.exe` dosyasını bir klasöre koy ve aç. Kurulum gerekmez. Kitapların aynı klasördeki `kutuphane.db` dosyasında durur.
 
 Uygulama imzalı olmadığı için Windows ilk açılışta "bilinmeyen yayıncı" uyarısı gösterebilir.
 
