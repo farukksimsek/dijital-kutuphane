@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Kişisel kitap kayıtları (uygulama ilk açılışta oluşturur)
+*.db
+
+# Paketleme çıktıları
+build/
+dist/
+
+# Editör
+.idea/
+.vscode/
