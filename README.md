@@ -7,7 +7,8 @@
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
 <p align="center">
-  <a href="https://github.com/farukksimsek/dijital-kutuphane/releases/latest/download/DijitalKutuphane.exe"><img src="docs/download.svg" alt="Download for Windows" width="300"></a>
+  <a href="https://github.com/farukksimsek/dijital-kutuphane/releases/latest/download/DijitalKutuphane.exe"><img src="docs/download.svg" alt="Download for Windows" width="300" align="middle"></a>&nbsp;
+  <a href="https://github.com/farukksimsek/dijital-kutuphane/releases"><img src="https://img.shields.io/github/downloads/farukksimsek/dijital-kutuphane/total?style=for-the-badge&label=downloads&color=1f6feb" alt="Total downloads" align="middle"></a>
 </p>
 
 <p align="center">
@@ -80,6 +81,10 @@ The `kitaplar` (books) table:
 pip install pyinstaller
 pyinstaller --onefile --windowed --name DijitalKutuphane --icon faruk.ico --add-data "*.ui;." --add-data "faruk.ico;." main.py
 ```
+
+## License
+
+[MIT](LICENSE)
 
 ## About
 

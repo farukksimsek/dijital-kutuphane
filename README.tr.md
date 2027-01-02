@@ -53,6 +53,10 @@ pip install pyinstaller
 pyinstaller --onefile --windowed --name DijitalKutuphane --icon faruk.ico --add-data "*.ui;." --add-data "faruk.ico;." main.py
 ```
 
+## Lisans
+
+[MIT](LICENSE)
+
 ## Hakkında
 
 Veritabanını ve nesne tabanlı programlamayı bir arada kullandığım ilk proje.
