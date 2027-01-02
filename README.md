@@ -1,28 +1,50 @@
-# Dijital Kütüphane
+<h1 align="center">Dijital Kütüphane</h1>
 
-Kitaplarını kaydettiğin ve ne kadarını okuduğunu takip ettiğin masaüstü uygulaması. Python, PySide6 ve SQLite ile yazıldı.
+<p align="center">
+  A small desktop library: save your books and see how many of them you have finished.
+</p>
 
-[![Windows için indir](docs/indir.svg)](https://github.com/farukksimsek/dijital-kutuphane/releases/latest/download/DijitalKutuphane.exe)
+<p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
-![Açılış ekranı](docs/acilis.png)
+<p align="center">
+  <a href="https://github.com/farukksimsek/dijital-kutuphane/releases/latest/download/DijitalKutuphane.exe"><img src="docs/download.svg" alt="Download for Windows" width="300"></a>
+</p>
 
-## Nasıl açılır
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows-0078D6" alt="Platform: Windows">
+  <img src="https://img.shields.io/badge/made%20with-Python-3776AB?logo=python&logoColor=white" alt="Made with Python">
+  <img src="https://img.shields.io/badge/interface-PySide6-41CD52?logo=qt&logoColor=white" alt="Interface: PySide6">
+  <img src="https://img.shields.io/badge/database-SQLite-003B57?logo=sqlite&logoColor=white" alt="Database: SQLite">
+</p>
 
-İndirdiğin `DijitalKutuphane.exe` dosyasını bir klasöre koy ve aç. Kurulum gerekmez. Kitapların aynı klasördeki `kutuphane.db` dosyasında durur.
+<p align="center">
+  <img src="docs/acilis.png" alt="Splash screen: bookshelves and the name Dijital Kütüphane" width="620">
+</p>
 
-Uygulama imzalı olmadığı için Windows ilk açılışta "bilinmeyen yayıncı" uyarısı gösterebilir.
+## Download and run
 
-## Neler yapıyor
+1. Download [`DijitalKutuphane.exe`](https://github.com/farukksimsek/dijital-kutuphane/releases/latest/download/DijitalKutuphane.exe) and put it in a folder of its own.
+2. Double-click it. No installation needed.
 
-- Kitap ekler, listeler, günceller ve siler
-- Okunan kitapların oranını ilerleme çubuğunda gösterir
-- Kayıtları bilgisayarında tutar, internet gerektirmez
+Your books are saved in `kutuphane.db`, in the same folder as the app. The interface is in Turkish.
 
-| Ana ekran | Kitap işlemleri |
-|---|---|
-| ![Ana ekran](docs/ana-ekran.png) | ![Kitap işlemleri](docs/kitap-islemleri.png) |
+**Seeing a Windows warning?** The app is not code-signed, so Windows may show an "unknown publisher" warning the first time you open it.
 
-## Kaynak koddan çalıştırma
+## Features
+
+- Add, list, update and delete books
+- See the share of finished books on a progress bar
+- Everything stays on your computer, no internet needed
+
+## Screenshots
+
+| Main screen | Managing books |
+| :---: | :---: |
+| ![Main screen with a progress bar: 3 of 4 books finished](docs/ana-ekran.png) | ![Managing books: form and book table](docs/kitap-islemleri.png) |
+
+## Run from source
+
+Needs Python 3.
 
 ```bash
 git clone https://github.com/farukksimsek/dijital-kutuphane.git
@@ -31,28 +53,36 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Veritabanı ilk açılışta kendiliğinden oluşur.
+The database is created on first launch.
 
-## Dosyalar
+## Project files
 
-| Dosya | Ne işe yarar |
-|---|---|
-| `main.py` | Uygulamanın kodu |
-| `kurulum.py` | Veritabanı tablosunu oluşturur |
-| `*.ui` | Qt Designer ile çizilen ekranlar |
-| `kaynaklar.qrc`, `kaynaklar_rc.py` | Açılış görseli ve ondan üretilen kaynak dosyası |
+| File | What it does |
+| --- | --- |
+| `main.py` | The application code |
+| `kurulum.py` | Creates the database table |
+| `*.ui` | Screens designed in Qt Designer |
+| `kaynaklar.qrc`, `kaynaklar_rc.py` | Splash image and the resource file generated from it |
 
-`kitaplar` tablosu: `id`, `kitap_adi`, `yazar`, `sayfa_sayisi`, `durum` (1 okundu, 0 okunmadı).
+The `kitaplar` (books) table:
 
-## EXE oluşturma
+| Column | Meaning |
+| --- | --- |
+| `id` | Record number |
+| `kitap_adi` | Title |
+| `yazar` | Author |
+| `sayfa_sayisi` | Page count |
+| `durum` | `1` finished, `0` not finished |
+
+## Build the .exe
 
 ```bash
 pip install pyinstaller
 pyinstaller --onefile --windowed --name DijitalKutuphane --icon faruk.ico --add-data "*.ui;." --add-data "faruk.ico;." main.py
 ```
 
-## Hakkında
+## About
 
-Veritabanını ve nesne tabanlı programlamayı bir arada kullandığım ilk proje.
+My first project that brings a database and object-oriented programming together.
 
 Faruk Küçükşimşek · [farukkucuksimsek.com](https://farukkucuksimsek.com)
